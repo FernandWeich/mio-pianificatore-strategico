@@ -17,14 +17,7 @@ const getFirebaseConfig = () => {
     return JSON.parse(__firebase_config);
   }
   
-  let env = {};
-  try {
-    const getMetaEnv = new Function("return import.meta.env");
-    env = getMetaEnv() || {};
-  } catch (e) {
-    // Fallback sicuro se import.meta non è definito
-    env = {};
-  }
+const env = import.meta.env;
 
   return {
     apiKey: env.VITE_FIREBASE_API_KEY || "",
